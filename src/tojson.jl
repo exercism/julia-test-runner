@@ -6,6 +6,7 @@ Testsets with more than this number of tests will have all of their passing
 tests collapsed into a single report.
 """
 const TEST_RESULT_COLLAPSE_THRESHOLD = 2
+const FEATURES = (tests = ["results_per_test", "task_ids"],)
 const MAX_REPORTED_FAILURES_PER_TESTSET = 5
 const MAX_REPORTED_PASSING_TEST_CODE_PER_COLLAPSE = 5
 
@@ -32,7 +33,7 @@ expected by the interface.
 Here's a brief summary of the schema we're following:
 
 {
-    version: 3
+    features: { tests: ["results_per_test", "task_ids"] }
     status: pass | fail | error
     message?: "a descriptive message emitted only if none of the tests ran (e.g. a syntax error in the file)"
     tests: [
@@ -76,7 +77,7 @@ function tojson(output::String, ts::ReportingTestSet)
         return JSON.json((
             status = "error",
             message = error_message(ts.results[1]),
-            version = 3,
+            features = FEATURES,
             tests = [],
         ), 4)
     end
@@ -227,7 +228,7 @@ function tojson(output::String, ts::ReportingTestSet)
 
     JSON.json((
         status = any_failed ? "fail" : "pass",
-        version = 3,
+        features = FEATURES,
         tests = tests,
     ), 4)
 end
