@@ -1,6 +1,11 @@
 {
     "status": "error",
     "message": "LoadError: ParseError:\n# Error @ ./runtests.jl:6:1\n\"\n└ ── unterminated string literal",
-    "version": 3,
+    "features": {
+        "tests": [
+            "results_per_test",
+            "task_ids"
+        ]
+    },
     "tests": []
 }
